@@ -1,0 +1,66 @@
+import { Leaf, RotateCcw, Sun, Moon, User } from "lucide-react";
+import { useAppContext } from "../context/AppContext";
+import { useTheme } from "../context/ThemeContext";
+import { useAuth } from "../context/AuthContext";
+
+export default function Header() {
+  const { screen, handleReset } = useAppContext();
+  const { theme, toggleTheme } = useTheme();
+  const { user } = useAuth();
+
+  return (
+    <header
+      id="app_header"
+      className="sticky top-0 z-40 bg-[#070d10]/80 backdrop-blur-md border-b border-[#121f24] px-6 py-4 flex items-center justify-between"
+    >
+      <div className="flex items-center gap-2.5">
+        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 p-[2px] shadow-lg shadow-emerald-500/10 flex items-center justify-center">
+          <div className="w-full h-full bg-[#070d10] rounded-[10px] flex items-center justify-center">
+            <Leaf className="w-5 h-5 text-emerald-400 fill-emerald-500/10" />
+          </div>
+        </div>
+        <div>
+          <span className="font-display font-semibold text-lg tracking-tight text-white block">
+            Carbon<span className="text-emerald-400">Ledger</span>
+          </span>
+          <span className="text-[10px] font-mono tracking-wider uppercase text-emerald-500/60 block">
+            Phase 1 • Carbon Banker Interview
+          </span>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-4">
+        <button
+          onClick={toggleTheme}
+          className="p-2 rounded-full bg-[#0d1c21] border border-[#1b343d] text-[#96aeb5] hover:text-white hover:bg-[#122830] transition no-invert"
+          title="Toggle Light/Dark Mode"
+        >
+          {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+        </button>
+        
+        <div 
+          onClick={() => {
+            if (!user && screen !== "auth") setScreen("auth");
+          }}
+          className={`flex items-center justify-center w-8 h-8 rounded-full bg-[#1b343d] border border-[#2a454f] overflow-hidden ${!user ? "cursor-pointer hover:bg-[#2a454f] transition" : ""}`}
+        >
+          {user?.photoURL ? (
+            <img src={user.photoURL} alt="Profile" className="w-full h-full object-cover" />
+          ) : (
+            <User className="w-4 h-4 text-[#96aeb5]" />
+          )}
+        </div>
+        {(screen === "reveal" || screen === "dashboard") && (
+          <button
+            id="reset_btn_header"
+            onClick={handleReset}
+            className="px-3.5 py-1.5 rounded-lg border border-[#1b343d] bg-[#0d1c21] hover:bg-[#122830] transition text-xs flex items-center gap-1.5 text-white"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset Setup</span>
+          </button>
+        )}
+      </div>
+    </header>
+  );
+}

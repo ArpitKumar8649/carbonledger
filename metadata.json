@@ -1,0 +1,6 @@
+{
+  "name": "CarbonLedger",
+  "description": "A smart carbon budget tracker featuring Greenie, an interactive AI Carbon Banker, to guide users in estimating and reducing their environmental footprint.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
