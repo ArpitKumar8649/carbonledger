@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "ai-website-builder-9c8d8",
     "public": "dist",
     "ignore": [
       "firebase.json",
