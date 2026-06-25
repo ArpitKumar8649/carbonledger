@@ -20,8 +20,6 @@ jobs:
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
 
       - name: Deploy to Firebase
-        uses: w9jds/firebase-action@master
-        with:
-          args: deploy --only hosting --project ai-website-builder-9c8d8
+        run: npx firebase-tools deploy --only hosting --project ai-website-builder-9c8d8 --debug
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
