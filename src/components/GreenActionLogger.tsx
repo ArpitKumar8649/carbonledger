@@ -23,7 +23,7 @@ export default function GreenActionLogger({ onLogged }: { onLogged?: () => void 
     setLoading(true);
     setSuccessMsg("");
     try {
-      const res = await fetch(${API_URL}/api/logGreenAction", {
+      const res = await fetch(`${API_URL}/api/logGreenAction`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

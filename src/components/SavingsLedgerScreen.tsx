@@ -39,7 +39,7 @@ export default function SavingsLedgerScreen() {
   const handleLockIn = async (plan: any) => {
     setRefreshing(true);
     try {
-      await fetch(${API_URL}/api/lockInOffset", {
+      await fetch(`${API_URL}/api/lockInOffset`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ uid, plan_id: plan.id, estimated_kg: plan.estimated_kg })
@@ -54,7 +54,7 @@ export default function SavingsLedgerScreen() {
   const handleSettle = async (plan: any, confirmed: boolean) => {
     setRefreshing(true);
     try {
-      await fetch(${API_URL}/api/settleOffset", {
+      await fetch(`${API_URL}/api/settleOffset`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ uid, plan_id: plan.id, confirmed })

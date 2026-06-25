@@ -53,7 +53,7 @@ export default function ScanInvoiceModal({ scanResult, thumbnailUrl, onClose, on
     setSwaps(newSwaps);
     
     try {
-      await fetch(${API_URL}/api/saveTryNextTime", {
+      await fetch(`${API_URL}/api/saveTryNextTime`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ uid, swap: newSwaps[index] })

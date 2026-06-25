@@ -77,7 +77,7 @@ export default function Dashboard() {
     const fetchStatement = async () => {
       setIsLoadingStatement(true);
       try {
-        const response = await fetch(${API_URL}/api/getTransactions", {
+        const response = await fetch(`${API_URL}/api/getTransactions`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ uid })
