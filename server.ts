@@ -4,7 +4,6 @@ import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 import cors from "cors";
 import { genkit } from "genkit";
-// import { openAICompatible } from "@genkit-ai/compat-oai";
 import { googleAI } from "@genkit-ai/google-genai";
 import { z } from "zod";
 import { GoogleGenAI } from "@google/genai";
@@ -23,28 +22,16 @@ app.use(express.urlencoded({ limit: "50mb", extended: true }));
 // ══════════════════════════════════════════════════════════
 //  GENKIT AGENT INITIALIZATION
 //  Greenie is now a tool-calling agent powered by Genkit.
-//  Connected to OpenRouter via the openAICompatible plugin.
 // ══════════════════════════════════════════════════════════
-
-// const OPENROUTER_KEY = process.env.OPENROUTER_API_KEY || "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";
-// const oldKey1 = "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";
-// const oldKey2 = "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";
 
 const GEMINI_API_KEY = "AQ.Ab8RN6KJ0fDK-aWnGRv-rkfwQZSy8rI1RiagY-l1r5e81qUfSA";
 
 const ai = genkit({
   plugins: [
-    // openAICompatible({
-    //   name: "openrouter",
-    //   apiKey: OPENROUTER_KEY,
-    //   baseURL: "https://openrouter.ai/api/v1",
-    //   models: ["nex-agi/nex-n2-pro:free"],
-    // }),
     googleAI({ apiKey: GEMINI_API_KEY }),
   ],
 });
 
-// const GREENIE_MODEL = "openrouter/nex-agi/nex-n2-pro:free";
 const GREENIE_MODEL = googleAI.model('gemini-2.5-flash');
 
 import { initializeApp, cert } from "firebase-admin/app";
