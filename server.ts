@@ -4,9 +4,11 @@ import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 import cors from "cors";
 import { genkit } from "genkit";
-import { googleAI } from "@genkit-ai/google-genai";
+import { openAICompatible } from "@genkit-ai/compat-oai";
+import OpenAI from "openai";
+// import { googleAI } from "@genkit-ai/google-genai";
 import { z } from "zod";
-import { GoogleGenAI } from "@google/genai";
+// import { GoogleGenAI } from "@google/genai";
 import { getWeekOverWeekByCategory, getMonthProjection, getTopTransactionsInCategory } from "./weeklyAnalytics";
 
 dotenv.config();
@@ -24,15 +26,32 @@ app.use(express.urlencoded({ limit: "50mb", extended: true }));
 //  Greenie is now a tool-calling agent powered by Genkit.
 // ══════════════════════════════════════════════════════════
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "AQ.Ab8RN6KJ0fDK-aWnGRv-rkfwQZSy8rI1RiagY-l1r5e81qUfSA";
+// const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "AQ.Ab8RN6KJ0fDK-aWnGRv-rkfwQZSy8rI1RiagY-l1r5e81qUfSA";
 
+// const ai = genkit({
+//   plugins: [
+//     googleAI({ apiKey: GEMINI_API_KEY }),
+//   ],
+// });
+
+// const GREENIE_MODEL = googleAI.model('gemini-2.5-flash');
+
+const DASHSCOPE_API_KEY = process.env.DASHSCOPE_API_KEY || "";
 const ai = genkit({
   plugins: [
-    googleAI({ apiKey: GEMINI_API_KEY }),
+    openAICompatible({
+      name: 'dashscope',
+      baseURL: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
+      apiKey: DASHSCOPE_API_KEY,
+    }),
   ],
 });
+const GREENIE_MODEL = ai.model('dashscope/qwen3.6-plus');
 
-const GREENIE_MODEL = googleAI.model('gemini-2.5-flash');
+const openai = new OpenAI({
+  apiKey: DASHSCOPE_API_KEY,
+  baseURL: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1'
+});
 
 import { initializeApp, cert } from "firebase-admin/app";
 import { getFirestore, FieldValue } from "firebase-admin/firestore";
@@ -1294,25 +1313,48 @@ Additionally, identify 1-2 highest-CO2 items and for each return swap_suggestion
 ${pendingSwapsStr ? `\nIMPORTANT: ${pendingSwapsStr}\nIf any item in the new scan fulfills a pending suggestion, include matched_try_next_time_id in that item's JSON.` : ''}
 Respond ONLY with JSON: { "scan_type": "...", "items": [...], "swap_suggestions": [...] }`;
 
-    const ggai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
-    const [mimeInfo, b64Data] = image_base64.split(",");
-    const mimeType = mimeInfo.replace("data:", "").replace(";base64", "");
+//     const ggai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
+//     const [mimeInfo, b64Data] = image_base64.split(",");
+//     const mimeType = mimeInfo.replace("data:", "").replace(";base64", "");
 
-    const response = await ggai.models.generateContent({
-      model: "gemini-2.5-flash",
-      contents: [
+//     const response = await ggai.models.generateContent({
+//       model: "gemini-2.5-flash",
+//       contents: [
+//         {
+//           role: "user",
+//           parts: [
+//             { text: systemPrompt + "\n\nScan this image and extract the data." },
+//             { inlineData: { data: b64Data, mimeType } }
+//           ]
+//         }
+//       ],
+//       config: { temperature: 0.2 },
+//     });
+
+//     let rawJson = response.text || "{}";
+
+    const response = await openai.chat.completions.create({
+      model: "qwen-vl-plus",
+      messages: [
         {
           role: "user",
-          parts: [
-            { text: systemPrompt + "\n\nScan this image and extract the data." },
-            { inlineData: { data: b64Data, mimeType } }
+          content: [
+            {
+              type: "image_url",
+              image_url: {
+                "url": image_base64
+              }
+            },
+            {
+              type: "text",
+              text: systemPrompt + "\n\nScan this image and extract the data."
+            }
           ]
         }
-      ],
-      config: { temperature: 0.2 },
+      ]
     });
 
-    let rawJson = response.text || "{}";
+    let rawJson = response.choices[0].message.content || "{}";
     const match = rawJson.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
     if (match) rawJson = match[1];
     const data = JSON.parse(rawJson);
