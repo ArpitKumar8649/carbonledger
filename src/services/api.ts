@@ -174,7 +174,7 @@ export async function getDailyBriefing(
   }
 
   try {
-    const response = await fetch("/api/dailyBriefing", {
+    const response = await fetch(`${API_URL}/api/dailyBriefing`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ uid, transactions, health, archetype }),

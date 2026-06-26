@@ -16,7 +16,7 @@ export default function SavingsLedgerScreen() {
   const fetchData = async () => {
     if (!uid) return;
     try {
-      const res = await fetch(`/api/getSavingsLedger?uid=${uid}`);
+      const res = await fetch(`${API_URL}/api/getSavingsLedger?uid=${uid}`);
       const data = await res.json();
       setLedger(data.ledger || []);
       setPlans(data.plans || []);

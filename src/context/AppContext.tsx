@@ -87,7 +87,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setFootprintAnalysis(null);
     setTransactions([]);
     setLoggingStreak(0);
-    setScreen("onboarding");
+    setScreen("landing");
   }, []);
 
   return (

@@ -8,6 +8,8 @@ import { calculateCreditScore } from "../utils/creditScore";
 import CarbonTwin from "./CarbonTwin";
 import { toPng } from "html-to-image";
 import { QRCodeSVG } from "qrcode.react";
+import { getCarbonArchetypeData } from "../utils/archetypes";
+import { API_URL } from "../services/api";
 import { deleteCarbonAccount } from "../services/api";
 
 export interface ProfileScreenProps {
@@ -124,7 +126,7 @@ export default function ProfileScreen({ onNavigate }: ProfileScreenProps = {}) {
 
   useEffect(() => {
     if (!user?.uid) return;
-    fetch(`/api/getSavingsLedger?uid=${user.uid}`)
+    fetch(`${API_URL}/api/getSavingsLedger?uid=${user.uid}`)
       .then(res => res.json())
       .then(data => {
         if (data.ledger) setSavingsLedger(data.ledger);

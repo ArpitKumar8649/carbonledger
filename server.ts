@@ -24,7 +24,7 @@ app.use(express.urlencoded({ limit: "50mb", extended: true }));
 //  Greenie is now a tool-calling agent powered by Genkit.
 // ══════════════════════════════════════════════════════════
 
-const GEMINI_API_KEY = "AQ.Ab8RN6KJ0fDK-aWnGRv-rkfwQZSy8rI1RiagY-l1r5e81qUfSA";
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "AQ.Ab8RN6KJ0fDK-aWnGRv-rkfwQZSy8rI1RiagY-l1r5e81qUfSA";
 
 const ai = genkit({
   plugins: [

@@ -4,6 +4,8 @@ import { Archive, Calendar, Loader2, X } from "lucide-react";
 import { useAppContext } from "../context/AppContext";
 import BankersNote, { StatementData } from "./BankersNote";
 
+import { API_URL } from "../services/api";
+
 export default function PastStatements() {
   const [statements, setStatements] = useState<StatementData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -13,11 +15,8 @@ export default function PastStatements() {
 
   const fetchStatements = async (lastDocId?: string) => {
     try {
-      const url = new URL("/api/getPastStatements", window.location.origin);
-      if (lastDocId) {
-        url.searchParams.append("lastDocId", lastDocId);
-      }
-      const res = await fetch(url.toString());
+      const url = `${API_URL}/api/getPastStatements${lastDocId ? `?lastDocId=${lastDocId}` : ''}`;
+      const res = await fetch(url);
       const data = await res.json();
       
       if (data.length < 10) {
