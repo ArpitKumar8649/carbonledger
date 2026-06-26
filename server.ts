@@ -46,7 +46,7 @@ const ai = genkit({
     }),
   ],
 });
-const GREENIE_MODEL = ai.model('dashscope/qwen3.6-plus');
+const GREENIE_MODEL = 'dashscope/qwen3.6-plus';
 
 const openai = new OpenAI({
   apiKey: DASHSCOPE_API_KEY,
