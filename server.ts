@@ -1294,7 +1294,7 @@ Additionally, identify 1-2 highest-CO2 items and for each return swap_suggestion
 ${pendingSwapsStr ? `\nIMPORTANT: ${pendingSwapsStr}\nIf any item in the new scan fulfills a pending suggestion, include matched_try_next_time_id in that item's JSON.` : ''}
 Respond ONLY with JSON: { "scan_type": "...", "items": [...], "swap_suggestions": [...] }`;
 
-    const ggai = new GoogleGenAI({ apiKey: "AQ.Ab8RN6KJ0fDK-aWnGRv-rkfwQZSy8rI1RiagY-l1r5e81qUfSA" });
+    const ggai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
     const [mimeInfo, b64Data] = image_base64.split(",");
     const mimeType = mimeInfo.replace("data:", "").replace(";base64", "");
 
