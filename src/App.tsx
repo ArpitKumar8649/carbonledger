@@ -35,9 +35,8 @@ function Footer() {
       className="relative z-10 text-center py-10 border-t border-[#121f24] bg-[#050a0c] text-xs text-[#527079]"
     >
       <div className="flex flex-col items-center gap-2 max-w-sm mx-auto px-4">
-        <p>
-          CarbonLedger Assessment engine powered securely with Gemini 3.5
-          Flash server-side.
+        <p className="text-center text-sm text-gray-400">
+          © 2026 CarbonLedger. Built for a sustainable future.
         </p>
         <div className="flex gap-4.5 pt-1">
           <a href="#" className="hover:text-emerald-400 transition">
