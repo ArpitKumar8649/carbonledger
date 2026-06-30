@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, Suspense, lazy } from "react";
+const Spline = lazy(() => import('@splinetool/react-spline'));
 import { motion, AnimatePresence } from "motion/react";
 import { Leaf, LogIn, Mail, Lock, UserPlus, AlertCircle } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -77,18 +78,27 @@ export default function AuthScreen() {
       </div>
 
       <div className="max-w-md w-full space-y-8 relative z-10">
-        <div>
-          <div className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 p-0.5 shadow-lg shadow-emerald-900/20 mb-6 flex items-center justify-center">
-            <div className="w-full h-full bg-[#0a1418] rounded-xl flex items-center justify-center">
-              <Leaf className="w-8 h-8 text-emerald-400" />
-            </div>
-          </div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-white tracking-tight">
+        <div className="flex flex-col items-center">
+          <h2 className="text-center text-3xl font-extrabold text-white tracking-tight">
             {isLogin ? "Welcome Back" : "Join CarbonLedger"}
           </h2>
           <p className="mt-2 text-center text-sm text-[#718b93]">
             {isLogin ? "Sign in to access your dashboard" : "Start your green journey today"}
           </p>
+
+          <div className="w-full h-[250px] relative mt-4 mb-[-20px] flex items-center justify-center pointer-events-none">
+            <Suspense fallback={
+              <div className="absolute inset-0 flex items-center justify-center text-emerald-500/50">
+                <div className="w-6 h-6 border-2 border-emerald-500/50 border-t-emerald-400 rounded-full animate-spin"></div>
+              </div>
+            }>
+              <div className="w-full h-full overflow-hidden relative">
+                <div className="absolute top-0 left-0 w-full h-[calc(100%+70px)] flex items-center justify-center">
+                  <Spline scene="https://prod.spline.design/6DRRQTXKtht338bI/scene.splinecode" />
+                </div>
+              </div>
+            </Suspense>
+          </div>
         </div>
 
         <div className="bg-[#0a1418]/80 backdrop-blur-xl border border-[#1a2e35] shadow-2xl shadow-emerald-900/5 rounded-3xl p-8">

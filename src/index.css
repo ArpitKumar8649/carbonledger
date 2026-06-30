@@ -35,3 +35,12 @@ html.light [data-recharts-surface] {
 .no-scrollbar-arrows::-webkit-scrollbar {
   display: none;
 }
+
+/* Hide Spline Watermark */
+#spline-container canvas + div,
+#spline-container canvas + a {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}

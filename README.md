@@ -89,7 +89,6 @@ npm run dev
 The application will instantly be available at `http://localhost:3000`.
 
 ---
-
 ## 🔮 What's Next?
 - **Financial API Integration:** Integrating with APIs like Plaid to automatically pull and categorize bank and credit card transactions for zero-friction tracking.
 - **Offset Integrations:** Allowing users to seamlessly purchase verified carbon offsets to neutralize their remaining footprint directly from their "Savings Bank."

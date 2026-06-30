@@ -310,7 +310,6 @@ export default function Dashboard() {
           )}
         </div>
       </div>
-
       <div ref={scrollTarget} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 scroll-smooth custom-scrollbar">
         {dashboardHistory.map((msg) => (
           <motion.div

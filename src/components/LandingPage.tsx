@@ -1,8 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense, lazy } from "react";
 import { motion } from "motion/react";
 import { Leaf, MessageSquare, Scan, PiggyBank, ArrowRight, Play, Footprints } from "lucide-react";
 import { useAppContext } from "../context/AppContext";
 import { useAuth } from "../context/AuthContext";
+import ScrollSequence from "./ScrollSequence";
+
+const Spline = lazy(() => import('@splinetool/react-spline'));
 
 const CommunityTicker = () => {
   const [offset, setOffset] = useState(1452830);
@@ -239,123 +242,82 @@ export default function LandingPage() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.6 }}
-      className="relative min-h-[calc(100vh-140px)] flex flex-col items-center justify-center py-12 px-4"
+      className="relative w-full"
     >
-      <FallingLeaves />
-      <AnimatedFootprints />
+      <ScrollSequence />
 
-      <div className="max-w-4xl w-full mx-auto text-center space-y-12 relative z-10">
-        
-        {/* Hero Avatar */}
-        <motion.div 
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: "spring", bounce: 0.5, delay: 0.2 }}
-          className="flex flex-col items-center justify-center gap-4"
-        >
-          <div className="relative group cursor-pointer">
-            <div className="absolute inset-0 bg-emerald-500/20 rounded-full blur-xl group-hover:bg-emerald-500/30 transition-all duration-500" />
-            <div className="w-24 h-24 rounded-full bg-[#0a1418] border border-emerald-500/30 flex items-center justify-center shadow-2xl relative z-10">
-              <Leaf className="w-12 h-12 text-emerald-400 group-hover:scale-110 transition-transform duration-500" />
-            </div>
-            <motion.div 
-              animate={{ y: [0, -5, 0] }} 
-              transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-              className="absolute -right-8 -top-4 bg-emerald-900 border border-emerald-500 text-emerald-100 text-xs px-3 py-1.5 rounded-2xl rounded-bl-none font-medium shadow-lg whitespace-nowrap"
-            >
-              Hi, I'm Greenie! 👋
-            </motion.div>
-          </div>
-        </motion.div>
+      <div 
+        className="relative z-10 pt-12 pb-0 bg-cover bg-top bg-no-repeat"
+        style={{ 
+          backgroundImage: "url('/images/blurry_marble_glow_bg.png')",
+          backgroundColor: "#060c0f"
+        }}
+      >
+        <div className="max-w-4xl w-full mx-auto px-4 text-center">
+          
+          {/* Features */}
+          <motion.div 
+            initial={{ y: 30, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
+            {[
+              {
+                icon: <MessageSquare className="w-6 h-6 text-emerald-400" />,
+                title: "AI Chat Logging",
+                desc: "Just tell Greenie what you did today. No complex forms or calculators required."
+              },
+              {
+                icon: <Scan className="w-6 h-6 text-teal-400" />,
+                title: "Receipt Scanner",
+                desc: "Snap a picture of your grocery receipt to instantly log the exact emissions."
+              },
+              {
+                icon: <PiggyBank className="w-6 h-6 text-emerald-400" />,
+                title: "Savings Bank",
+                desc: "Offset your sins. Earn bankable points for good habits and smart choices."
+              }
+            ].map((feature, idx) => (
+              <div key={idx} className="bg-[#0a1418]/50 border border-[#122229] p-6 rounded-3xl text-left hover:bg-[#0a1418] hover:border-[#1b343e] transition-colors">
+                <div className="w-12 h-12 bg-[#122229] rounded-2xl flex items-center justify-center mb-4">
+                  {feature.icon}
+                </div>
+                <h3 className="text-white font-medium text-lg mb-2">{feature.title}</h3>
+                <p className="text-[#7ea0aa] text-sm leading-relaxed">{feature.desc}</p>
+              </div>
+            ))}
+          </motion.div>
 
-        {/* Hero Text */}
-        <div className="space-y-6">
-          <motion.h1 
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="text-5xl md:text-7xl font-display font-medium text-white tracking-tight leading-tight"
-          >
-            Your Carbon Footprint, <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">
-              Run Like a Bank Account.
-            </span>
-          </motion.h1>
-          <motion.p 
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="text-lg md:text-xl text-[#a2bdc4] max-w-2xl mx-auto font-medium"
-          >
-            Track your emissions, stick to a monthly budget, and earn points in your Savings Bank for every green choice you make.
-          </motion.p>
+          <CommunityTicker />
+          <HowItWorks />
+          <ArchetypePreview />
+          <Testimonials />
+
         </div>
 
-        {/* CTAs */}
         <motion.div 
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
+          id="spline-container"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="w-full h-[80vh] mt-12 relative flex items-center justify-center bg-[#000000]"
         >
-          <button 
-            onClick={() => setScreen("auth")}
-            className="w-full sm:w-auto bg-white hover:bg-gray-100 text-[#0a1418] font-bold py-4 px-8 rounded-2xl text-base flex items-center justify-center gap-2 transition hover:-translate-y-0.5 shadow-[0_8px_20px_rgba(255,255,255,0.1)]"
-          >
-            <span>Open Your Account</span>
-            <ArrowRight className="w-5 h-5" />
-          </button>
-          
-          <button 
-            onClick={() => {
-              loginAsDemo();
-              setScreen("onboarding");
-            }}
-            className="w-full sm:w-auto bg-[#122229] hover:bg-[#1b343e] border border-[#2a454f] text-emerald-400 font-bold py-4 px-8 rounded-2xl text-base flex items-center justify-center gap-2 transition hover:-translate-y-0.5 shadow-lg"
-          >
-            <Play className="w-4 h-4 fill-emerald-400" />
-            <span>Try the Demo</span>
-          </button>
-        </motion.div>
-
-        {/* Features */}
-        <motion.div 
-          initial={{ y: 30, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.7 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-12"
-        >
-          {[
-            {
-              icon: <MessageSquare className="w-6 h-6 text-emerald-400" />,
-              title: "AI Chat Logging",
-              desc: "Just tell Greenie what you did today. No complex forms or calculators required."
-            },
-            {
-              icon: <Scan className="w-6 h-6 text-teal-400" />,
-              title: "Receipt Scanner",
-              desc: "Snap a picture of your grocery receipt to instantly log the exact emissions."
-            },
-            {
-              icon: <PiggyBank className="w-6 h-6 text-emerald-400" />,
-              title: "Savings Bank",
-              desc: "Offset your sins. Earn bankable points for good habits and smart choices."
-            }
-          ].map((feature, idx) => (
-            <div key={idx} className="bg-[#0a1418]/50 border border-[#122229] p-6 rounded-3xl text-left hover:bg-[#0a1418] hover:border-[#1b343e] transition-colors">
-              <div className="w-12 h-12 bg-[#122229] rounded-2xl flex items-center justify-center mb-4">
-                {feature.icon}
+          <Suspense fallback={
+            <div className="absolute inset-0 flex items-center justify-center text-emerald-500/50">
+              <div className="animate-pulse flex flex-col items-center gap-4">
+                <div className="w-8 h-8 border-2 border-emerald-500/50 border-t-emerald-400 rounded-full animate-spin"></div>
+                <p className="text-sm uppercase tracking-widest font-mono">Initializing Global Ledger...</p>
               </div>
-              <h3 className="text-white font-medium text-lg mb-2">{feature.title}</h3>
-              <p className="text-[#7ea0aa] text-sm leading-relaxed">{feature.desc}</p>
             </div>
-          ))}
+          }>
+            <div className="w-full h-full overflow-hidden relative">
+              <div className="absolute top-0 left-0 w-full h-[calc(100%+70px)]">
+                <Spline scene="https://prod.spline.design/cX5whwOxr1NYeQCX/scene.splinecode" />
+              </div>
+            </div>
+          </Suspense>
         </motion.div>
-
-        <CommunityTicker />
-        <HowItWorks />
-        <ArchetypePreview />
-        <Testimonials />
 
       </div>
     </motion.div>

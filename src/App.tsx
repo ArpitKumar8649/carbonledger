@@ -52,32 +52,43 @@ function Footer() {
   );
 }
 
+function MainContent() {
+  const { screen } = useAppContext();
+  return (
+    <div
+      id="carbon_app_root"
+      className="min-h-screen bg-[#070d10] text-[#e0e7e9] font-sans antialiased selection:bg-emerald-500 selection:text-[#070d10]"
+    >
+      {/* Background radial atmosphere */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div className="absolute top-[-30%] left-[-20%] w-[80%] h-[80%] rounded-full bg-emerald-950/20 blur-[130px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[70%] h-[70%] rounded-full bg-teal-950/15 blur-[120px]" />
+      </div>
+
+      <Header />
+
+      <main
+        id="main_container"
+        className={`relative z-10 ${
+          screen === "landing" 
+            ? "w-full" 
+            : "max-w-7xl mx-auto px-4 md:px-6 py-8"
+        }`}
+      >
+        <ScreenRouter />
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
         <AppProvider>
-          <div
-            id="carbon_app_root"
-            className="min-h-screen bg-[#070d10] text-[#e0e7e9] font-sans antialiased overflow-x-hidden selection:bg-emerald-500 selection:text-[#070d10]"
-          >
-          {/* Background radial atmosphere */}
-          <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-            <div className="absolute top-[-30%] left-[-20%] w-[80%] h-[80%] rounded-full bg-emerald-950/20 blur-[130px]" />
-            <div className="absolute bottom-[-20%] right-[-10%] w-[70%] h-[70%] rounded-full bg-teal-950/15 blur-[120px]" />
-          </div>
-
-          <Header />
-
-          <main
-            id="main_container"
-            className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 py-8"
-          >
-            <ScreenRouter />
-          </main>
-
-          <Footer />
-        </div>
+          <MainContent />
         </AppProvider>
       </AuthProvider>
     </ThemeProvider>
