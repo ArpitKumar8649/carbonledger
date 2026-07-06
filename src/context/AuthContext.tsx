@@ -35,6 +35,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // Auth is unavailable when Firebase env vars aren't configured.
+    if (!auth) {
+      setIsLoading(false);
+      return;
+    }
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       if (currentUser) {
@@ -45,16 +50,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return unsubscribe;
   }, []);
 
+  const ensureAuth = () => {
+    if (!auth) {
+      throw new Error(
+        "Authentication is not configured. Set the VITE_FIREBASE_* environment variables to enable sign-in."
+      );
+    }
+    return auth;
+  };
+
   const signInWithGoogle = async () => {
-    await signInWithPopup(auth, googleProvider);
+    await signInWithPopup(ensureAuth(), googleProvider);
   };
 
   const loginWithEmail = async (email: string, pass: string) => {
-    await signInWithEmailAndPassword(auth, email, pass);
+    await signInWithEmailAndPassword(ensureAuth(), email, pass);
   };
 
   const signupWithEmail = async (email: string, pass: string) => {
-    await createUserWithEmailAndPassword(auth, email, pass);
+    await createUserWithEmailAndPassword(ensureAuth(), email, pass);
   };
 
   const loginAsDemo = () => {
@@ -65,7 +79,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = async () => {
     if (isDemo) {
       setIsDemo(false);
-    } else {
+    } else if (auth) {
       await signOut(auth);
     }
   };

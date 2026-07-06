@@ -49,7 +49,9 @@ const ai = genkit({
 const GREENIE_MODEL = 'dashscope/qwen3.6-plus';
 
 const openai = new OpenAI({
-  apiKey: DASHSCOPE_API_KEY,
+  // Fall back to a placeholder so the server can boot without a key set.
+  // Real requests still require a valid DASHSCOPE_API_KEY at call time.
+  apiKey: DASHSCOPE_API_KEY || 'placeholder-no-key',
   baseURL: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1'
 });
 
@@ -1270,7 +1272,7 @@ Be specific about their recent activity. Be warm but not preachy. Return ONLY th
 
 // ══════════════════════════════════════════════════════════
 //  API: SMART RECEIPT & PHOTO SCANNER
-// ══════════════════════════════════════════════════════════
+// ════════════���═════════════════════════════════════════════
 
 app.post("/api/saveTryNextTime", async (req, res) => {
   try {
